@@ -4,7 +4,7 @@ export default function ProductCard({ product, rank }) {
   const scorePercent = (product.similarity_score * 100).toFixed(1);
 
   return (
-    <div className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition">
+    <div className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col">
       <div className="relative">
         <img
           src={getImageUrl(product.image_url)}
@@ -20,11 +20,11 @@ export default function ProductCard({ product, rank }) {
         </span>
       </div>
 
-      <div className="p-4">
+      <div className="p-4 flex flex-col gap-2 flex-1">
         <h3 className="font-semibold text-gray-800 text-sm leading-tight line-clamp-2">
           {product.title}
         </h3>
-        <div className="mt-2 flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-1">
           <span className="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">
             {product.category}
           </span>
@@ -35,6 +35,14 @@ export default function ProductCard({ product, rank }) {
             {product.color}
           </span>
         </div>
+
+        {product.explanation && (
+          <div className="mt-2 p-2 bg-indigo-50 rounded-lg">
+            <p className="text-xs text-indigo-800 leading-relaxed">
+              💡 {product.explanation}
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

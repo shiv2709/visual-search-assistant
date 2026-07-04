@@ -1,7 +1,3 @@
-"""
-Pydantic models for API request/response validation.
-"""
-
 from pydantic import BaseModel
 
 
@@ -15,6 +11,7 @@ class ProductResult(BaseModel):
     price: float
     image_url: str
     similarity_score: float
+    explanation: str = ""
 
 
 class SearchResponse(BaseModel):

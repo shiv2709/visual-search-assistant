@@ -1,10 +1,12 @@
 """
 Search API endpoint.
-Accepts an uploaded image and returns Top-5 similar products.
+Accepts an uploaded image and returns Top-5 similar products with AI explanations.
 """
 
 import time
 import os
+import base64
+import asyncio
 import logging
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from PIL import Image
@@ -13,6 +15,7 @@ import io
 from backend.app.services.clip_service import CLIPService
 from backend.app.services.faiss_service import FAISSService
 from backend.app.services.database_service import DatabaseService
+from backend.app.services.llm_service import LLMService
 from backend.app.models.schemas import SearchResponse, ProductResult
 
 logger = logging.getLogger(__name__)
@@ -25,6 +28,7 @@ clip_service = CLIPService()
 faiss_service = FAISSService()
 faiss_service.load_index()
 db_service = DatabaseService()
+llm_service = LLMService()
 
 
 @router.post("/search", response_model=SearchResponse)
@@ -50,9 +54,18 @@ async def search_similar_products(file: UploadFile = File(...)):
 
     products = db_service.get_products_by_ids(product_ids)
 
+    query_b64 = base64.b64encode(contents).decode("utf-8")
+    explanations = await asyncio.gather(*[
+        llm_service.explain_one(query_b64, p) for p in products
+    ])
+
     results = [
-        ProductResult(**p, similarity_score=scores[p["id"]])
-        for p in products
+        ProductResult(
+            **p,
+            similarity_score=scores[p["id"]],
+            explanation=explanations[i] if i < len(explanations) else ""
+        )
+        for i, p in enumerate(products)
     ]
 
     query_time_ms = (time.time() - start_time) * 1000
