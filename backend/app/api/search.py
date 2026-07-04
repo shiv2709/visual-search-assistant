@@ -8,6 +8,7 @@ import os
 import base64
 import asyncio
 import logging
+from pathlib import Path
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from PIL import Image
 import io
@@ -23,7 +24,6 @@ router = APIRouter()
 
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 
-# Load services once at startup
 clip_service = CLIPService()
 faiss_service = FAISSService()
 faiss_service.load_index()
@@ -47,12 +47,17 @@ async def search_similar_products(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail="Could not process image.")
 
     embedding = clip_service.encode_image(image)
-    search_results = faiss_service.search(embedding, top_k=5)
+    search_results = faiss_service.search(embedding, top_k=6)
 
     product_ids = [r["product_id"] for r in search_results]
     scores = {r["product_id"]: r["similarity_score"] for r in search_results}
 
     products = db_service.get_products_by_ids(product_ids)
+
+    products = [
+        p for p in products
+        if Path(f"backend/data/images/{p['id']}.jpg").exists()
+    ][:5]
 
     query_b64 = base64.b64encode(contents).decode("utf-8")
     explanations = await asyncio.gather(*[

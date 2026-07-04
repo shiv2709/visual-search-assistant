@@ -26,7 +26,7 @@ class FAISSService:
         self.product_ids = np.load(IDS_PATH)
 
         dimension = embeddings.shape[1]
-        self.index = faiss.IndexFlatIP(dimension)  # Inner product = cosine sim on normalized vectors
+        self.index = faiss.IndexFlatIP(dimension)
         self.index.add(embeddings)
 
         faiss.write_index(self.index, str(INDEX_PATH))
@@ -40,7 +40,7 @@ class FAISSService:
         self.product_ids = np.load(IDS_PATH)
         logger.info(f"FAISS index loaded: {self.index.ntotal} vectors")
 
-    def search(self, query_embedding: np.ndarray, top_k: int = 5) -> list[dict]:
+    def search(self, query_embedding: np.ndarray, top_k: int = 6) -> list[dict]:
         """Search for top_k most similar products."""
         if self.index is None:
             raise RuntimeError("Index not loaded. Call load_index() first.")
@@ -55,4 +55,4 @@ class FAISSService:
                 "product_id": int(self.product_ids[idx]),
                 "similarity_score": float(score)
             })
-        return results
+        return results[:5]
