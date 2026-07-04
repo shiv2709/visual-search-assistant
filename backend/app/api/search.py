@@ -57,6 +57,7 @@ async def search_similar_products(file: UploadFile = File(...)):
     products = [
         p for p in products
         if Path(f"backend/data/images/{p['id']}.jpg").exists()
+        and scores[p["id"]] < 0.9999
     ][:5]
 
     query_b64 = base64.b64encode(contents).decode("utf-8")
