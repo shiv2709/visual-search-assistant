@@ -44,7 +44,7 @@ export default function ProductCard({ product, rank, isExpanded, isDimmed, onCli
       </div>
 
       {/* Content */}
-      <div className="p-4 flex flex-col gap-3 flex-1">
+      <div className="p-3 flex flex-col gap-2 flex-1">
         <h3 className="text-sm font-semibold text-white leading-snug line-clamp-2">
           {product.title}
         </h3>
@@ -62,7 +62,7 @@ export default function ProductCard({ product, rank, isExpanded, isDimmed, onCli
         </div>
 
         {product.explanation && (
-          <div className="mt-auto pt-3 border-t border-slate-800">
+          <div className="mt-auto pt-2 border-t border-slate-800">
             <div className={`overflow-hidden transition-all duration-300 ease-out ${
               isExpanded ? "max-h-96" : "max-h-10"
             }`}>

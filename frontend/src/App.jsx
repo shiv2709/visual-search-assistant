@@ -34,7 +34,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#0f0f13] text-white">
       {/* Navbar */}
-      <nav className="border-b border-white/5 px-8 py-4 flex items-center justify-between">
+      <nav className="border-b border-white/5 px-8 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 bg-indigo-500 rounded-lg flex items-center justify-center text-sm">✦</div>
           <span className="font-semibold text-white tracking-tight">VisualSearch</span>
@@ -45,29 +45,34 @@ export default function App() {
       </nav>
 
       <main className="max-w-5xl mx-auto px-4">
-        {/* Hero — shrinks when results appear */}
+
+        {/* Hero — tall on landing, collapsed on results */}
         <div className={`text-center transition-all duration-500 ease-out ${
-          hasResults ? "pt-8 pb-4" : "pt-16 pb-10"
+          hasResults ? "pt-5 pb-3" : "pt-14 pb-8"
         }`}>
-          <div className={`transition-all duration-500 ease-out overflow-hidden ${
-            hasResults ? "max-h-0 opacity-0 mb-0" : "max-h-40 opacity-100 mb-5"
+
+          {/* Full hero — only visible before search */}
+          <div className={`transition-all duration-500 ease-out ${
+            hasResults
+              ? "opacity-0 max-h-0 overflow-hidden pointer-events-none"
+              : "opacity-100 max-h-64"
           }`}>
-            <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-4 py-1.5 text-indigo-400 text-xs font-medium mb-5 tracking-wide uppercase">
+            <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-4 py-1.5 text-indigo-400 text-xs font-medium mb-4 tracking-wide uppercase">
               ✦ Multimodal AI Search
             </div>
             <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-3">
               Find Similar
               <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent"> Products</span>
             </h1>
-            <p className="text-slate-400 text-lg max-w-lg mx-auto leading-relaxed">
+            <p className="text-slate-400 text-base max-w-md mx-auto leading-relaxed">
               Upload any product image. Our AI finds the 5 most visually similar items and explains why.
             </p>
           </div>
 
-          {/* Compact title shown when results are visible */}
+          {/* Compact header — only visible after search */}
           {hasResults && (
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-semibold text-slate-300">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-slate-400 tracking-wide uppercase">
                 Top {results.length} Similar Products
               </h2>
               <span className="text-xs text-slate-500 bg-slate-800/80 border border-slate-700 px-3 py-1 rounded-full">
@@ -77,9 +82,9 @@ export default function App() {
           )}
         </div>
 
-        {/* Upload Zone — compacts after results */}
+        {/* Upload Zone */}
         <div className={`mx-auto transition-all duration-500 ease-out ${
-          hasResults ? "max-w-full mb-6" : "max-w-xl mb-14"
+          hasResults ? "max-w-full mb-4" : "max-w-xl mb-10"
         }`}>
           <UploadZone
             onImageSelected={handleImageSelected}
@@ -89,15 +94,15 @@ export default function App() {
         </div>
 
         {error && (
-          <div className="max-w-xl mx-auto mb-6 p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-2xl text-sm text-center">
+          <div className="max-w-xl mx-auto mb-4 p-3 bg-red-500/10 border border-red-500/20 text-red-400 rounded-2xl text-sm text-center">
             {error}
           </div>
         )}
 
         {/* Results */}
         {hasResults && (
-          <div className="pb-20">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="pb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {results.map((product, i) => (
                 <ProductCard
                   key={product.id}
@@ -110,7 +115,7 @@ export default function App() {
               ))}
             </div>
             {expandedId && (
-              <p className="text-center text-xs text-slate-600 mt-5">
+              <p className="text-center text-xs text-slate-600 mt-4">
                 Click the card again to collapse
               </p>
             )}
