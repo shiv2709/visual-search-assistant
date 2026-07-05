@@ -8,11 +8,13 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [queryTime, setQueryTime] = useState(null);
+  const [expandedId, setExpandedId] = useState(null);
 
   async function handleImageSelected(file) {
     setIsLoading(true);
     setError(null);
     setResults([]);
+    setExpandedId(null);
     try {
       const data = await searchSimilarProducts(file);
       setResults(data.results);
@@ -24,9 +26,12 @@ export default function App() {
     }
   }
 
+  function handleCardClick(id) {
+    setExpandedId(prev => prev === id ? null : id);
+  }
+
   return (
     <div className="min-h-screen bg-[#0f0f13] text-white">
-      {/* Navbar */}
       <nav className="border-b border-white/5 px-8 py-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 bg-indigo-500 rounded-lg flex items-center justify-center text-sm">✦</div>
@@ -37,7 +42,6 @@ export default function App() {
         </span>
       </nav>
 
-      {/* Hero */}
       <div className="text-center pt-16 pb-12 px-4">
         <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-4 py-1.5 text-indigo-400 text-xs font-medium mb-6 tracking-wide uppercase">
           ✦ Multimodal AI Search
@@ -51,7 +55,6 @@ export default function App() {
         </p>
       </div>
 
-      {/* Main */}
       <main className="max-w-5xl mx-auto px-4 pb-20">
         <div className="max-w-xl mx-auto mb-14">
           <UploadZone onImageSelected={handleImageSelected} isLoading={isLoading} />
@@ -76,9 +79,22 @@ export default function App() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {results.map((product, i) => (
-                <ProductCard key={product.id} product={product} rank={i + 1} />
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  rank={i + 1}
+                  isExpanded={expandedId === product.id}
+                  isDimmed={expandedId !== null && expandedId !== product.id}
+                  onClick={() => handleCardClick(product.id)}
+                />
               ))}
             </div>
+
+            {expandedId && (
+              <p className="text-center text-xs text-slate-600 mt-4">
+                Click the card again to collapse
+              </p>
+            )}
           </div>
         )}
       </main>
