@@ -8,14 +8,14 @@ export default function ProductCard({ product, rank, isExpanded, isDimmed, onCli
     <div
       onClick={onClick}
       className={`
-        group relative bg-slate-900 border rounded-2xl overflow-hidden flex flex-col
+        relative bg-slate-900 border rounded-2xl overflow-hidden flex flex-col
         cursor-pointer select-none
         transition-all duration-300 ease-out
         ${isExpanded
-          ? "border-indigo-500/60 shadow-xl shadow-indigo-500/20 scale-[1.03] z-10"
-          : "border-slate-800 hover:border-indigo-500/40 hover:shadow-lg hover:shadow-indigo-500/10 hover:scale-[1.02]"
+          ? "border-indigo-500/60 shadow-2xl shadow-indigo-500/20 scale-[1.03] z-10"
+          : "border-slate-800 hover:border-indigo-500/40 hover:shadow-xl hover:shadow-indigo-500/15 hover:scale-[1.02] hover:z-10"
         }
-        ${isDimmed ? "opacity-60" : "opacity-100"}
+        ${isDimmed ? "opacity-60 scale-[0.98]" : "opacity-100"}
       `}
     >
       {/* Image */}
@@ -63,25 +63,18 @@ export default function ProductCard({ product, rank, isExpanded, isDimmed, onCli
 
         {product.explanation && (
           <div className="mt-auto pt-3 border-t border-slate-800">
-            {/* Collapsed: 2-line preview */}
-            {!isExpanded && (
-              <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
+            <div className={`overflow-hidden transition-all duration-300 ease-out ${
+              isExpanded ? "max-h-96" : "max-h-10"
+            }`}>
+              <p className={`text-xs text-slate-400 leading-relaxed ${
+                isExpanded ? "animate-fadeIn" : "line-clamp-2"
+              }`}>
                 💡 {product.explanation}
               </p>
-            )}
-
-            {/* Expanded: full explanation with fade-in */}
-            {isExpanded && (
-              <div className="animate-fadeIn">
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  💡 {product.explanation}
-                </p>
-              </div>
-            )}
-
+            </div>
             {!isExpanded && (
-              <p className="text-xs text-indigo-500 mt-1.5 font-medium">
-                Click to read more ↓
+              <p className="text-xs text-indigo-500/70 mt-1 font-medium">
+                Click to expand ↓
               </p>
             )}
           </div>
