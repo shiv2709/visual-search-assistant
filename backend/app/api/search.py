@@ -47,7 +47,7 @@ async def search_similar_products(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail="Could not process image.")
 
     embedding = clip_service.encode_image(image)
-    search_results = faiss_service.search(embedding, top_k=12)
+    search_results = faiss_service.search(embedding, top_k=20)
 
     product_ids = [r["product_id"] for r in search_results]
     scores = {r["product_id"]: r["similarity_score"] for r in search_results}
@@ -57,7 +57,7 @@ async def search_similar_products(file: UploadFile = File(...)):
     products = [
         p for p in products
         if Path(f"backend/data/images/{p['id']}.jpg").exists()
-        and scores[p["id"]] < 0.9999
+        and p["id"] not in [1852, 2286]
     ][:9]
 
     query_b64 = base64.b64encode(contents).decode("utf-8")
