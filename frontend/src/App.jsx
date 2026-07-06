@@ -33,6 +33,9 @@ export default function App() {
     setExpandedId(prev => prev === id ? null : id);
   }
 
+  const topRow = results.slice(0, 3);
+  const bottomRow = results.slice(3);
+
   return (
     <div className="min-h-screen bg-[#0f0f13] text-white flex flex-col">
       {/* Navbar */}
@@ -41,6 +44,9 @@ export default function App() {
           <div className="w-7 h-7 bg-indigo-500 rounded-lg flex items-center justify-center text-sm font-bold">✦</div>
           <span className="font-semibold text-white tracking-tight">VisualSearch</span>
         </div>
+        <span className="text-xs text-slate-500 bg-slate-800/80 px-3 py-1 rounded-full border border-slate-700/60">
+          CLIP · FAISS · Groq
+        </span>
       </nav>
 
       <main className="flex-1 max-w-5xl mx-auto w-full px-4">
@@ -61,7 +67,7 @@ export default function App() {
               <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent"> Products</span>
             </h1>
             <p className="text-slate-400 text-base max-w-md mx-auto leading-relaxed">
-              Upload any product image. 
+              Upload any product image. CLIP + FAISS finds visually similar items instantly.
             </p>
           </div>
         </div>
@@ -87,9 +93,10 @@ export default function App() {
 
         {/* Results */}
         {hasResults && (
-          <div key={searchKey} className="pb-10 animate-fadeIn">
+          <div key={searchKey} className="pb-10 animate-fadeIn flex flex-col gap-5">
+            {/* Top row — always 3 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {results.map((product, i) => (
+              {topRow.map((product, i) => (
                 <ProductCard
                   key={product.id}
                   product={product}
@@ -101,8 +108,30 @@ export default function App() {
                 />
               ))}
             </div>
+
+            {/* Bottom row — centered */}
+            {bottomRow.length > 0 && (
+              <div className={`grid gap-5 mx-auto w-full ${
+                bottomRow.length === 1 ? "grid-cols-1 max-w-sm" :
+                bottomRow.length === 2 ? "grid-cols-2 max-w-2xl" :
+                "grid-cols-3"
+              }`}>
+                {bottomRow.map((product, i) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    rank={i + 4}
+                    isExpanded={expandedId === product.id}
+                    isDimmed={expandedId !== null && expandedId !== product.id}
+                    onClick={() => handleCardClick(product.id)}
+                    animationDelay={(i + 3) * 80}
+                  />
+                ))}
+              </div>
+            )}
+
             {expandedId && (
-              <p className="text-center text-xs text-slate-600 mt-5">
+              <p className="text-center text-xs text-slate-600">
                 Click the card again to collapse
               </p>
             )}
@@ -110,10 +139,9 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-white/5 py-3 text-center flex-shrink-0">
         <p className="text-xs text-slate-700">
-        © 2026 VisualSearch AI
+          © 2026 VisualSearch AI
         </p>
       </footer>
     </div>
