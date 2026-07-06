@@ -111,11 +111,7 @@ export default function App() {
 
             {/* Bottom row — centered */}
             {bottomRow.length > 0 && (
-              <div className={`grid gap-5 mx-auto w-full ${
-                bottomRow.length === 1 ? "grid-cols-1 max-w-sm" :
-                bottomRow.length === 2 ? "grid-cols-2 max-w-2xl" :
-                "grid-cols-3"
-              }`}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {bottomRow.map((product, i) => (
                   <ProductCard
                     key={product.id}
