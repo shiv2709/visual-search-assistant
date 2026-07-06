@@ -49,12 +49,12 @@ export default function ProductCard({ product, rank, isExpanded, isDimmed, onCli
       `}
     >
       {/* Image */}
-      <div className="relative overflow-hidden bg-slate-800">
+      <div className="relative overflow-hidden bg-gradient-to-b from-slate-700 to-slate-800">
         <img
           src={getImageUrl(product.image_url)}
           alt={product.title}
-          className={`w-full h-56 object-cover transition-transform duration-500 ${
-            isExpanded ? "scale-105" : "group-hover:scale-105"
+          className={`product-img w-full h-56 object-cover transition-transform duration-500 ${
+            isExpanded ? "scale-105" : "hover:scale-105"
           }`}
           onError={(e) => {
             e.target.src = "https://placehold.co/400x300/1e293b/334155?text=No+Image";
@@ -92,7 +92,6 @@ export default function ProductCard({ product, rank, isExpanded, isDimmed, onCli
 
         {/* Explanation section */}
         <div className="mt-auto pt-2.5 border-t border-slate-800">
-          {/* Collapsed preview — always show 2 lines */}
           {!isExpanded && (
             <div>
               <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
@@ -107,7 +106,6 @@ export default function ProductCard({ product, rank, isExpanded, isDimmed, onCli
             </div>
           )}
 
-          {/* Expanded — structured or raw */}
           {isExpanded && (
             <div className="animate-fadeIn flex flex-col gap-2.5">
               {parsed ? (

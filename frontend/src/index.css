@@ -27,3 +27,10 @@
 .animate-fadeIn { animation: fadeIn 0.3s ease-out forwards; }
 .animate-scaleIn { animation: scaleIn 0.35s ease-out forwards; }
 .animate-badgePop { animation: badgePop 0.4s ease-out forwards; }
+
+.product-img {
+  image-rendering: -webkit-optimize-contrast;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  filter: contrast(1.05) saturate(1.1);
+}
