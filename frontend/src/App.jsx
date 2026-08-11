@@ -44,9 +44,6 @@ export default function App() {
           <div className="w-7 h-7 bg-indigo-500 rounded-lg flex items-center justify-center text-sm font-bold">✦</div>
           <span className="font-semibold text-white tracking-tight">VisualSearch</span>
         </div>
-        <span className="text-xs text-slate-500 bg-slate-800/80 px-3 py-1 rounded-full border border-slate-700/60">
-          CLIP · FAISS · Groq
-        </span>
       </nav>
 
       <main className="flex-1 max-w-5xl mx-auto w-full px-4">
@@ -58,17 +55,11 @@ export default function App() {
             hasResults
               ? "opacity-0 max-h-0 overflow-hidden pointer-events-none mb-0"
               : "opacity-100 max-h-72 mb-0"
-          }`}>
-            <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-4 py-1.5 text-indigo-400 text-xs font-medium mb-5 tracking-widest uppercase">
-              ✦ Multimodal AI Search
-            </div>
+        }`}>
             <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-3">
               Find Similar
               <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent"> Products</span>
             </h1>
-            <p className="text-slate-400 text-base max-w-md mx-auto leading-relaxed">
-              Upload any product image. CLIP + FAISS finds visually similar items instantly.
-            </p>
           </div>
         </div>
 
